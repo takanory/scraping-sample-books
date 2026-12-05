@@ -62,13 +62,13 @@ def render_detail(book: dict[str, str], page_no: int) -> str:
     title = escape(book["タイトル"])
     url = book["書籍URL"]
     fields = [
-        ("book-author", "著者", or_missing(book["著者"])),
-        ("book-price", "価格", format_price(book["価格"])),
-        ("book-release-date", "発売日", or_missing(book["発売日"])),
-        ("book-format", "判型", or_missing(book["判型"])),
-        ("book-pages", "ページ数", format_pages(book["ページ数"])),
-        ("book-isbn", "ISBN", or_missing(book["ISBN"])),
-        ("book-url", "書籍URL", f"<{url}>" if url else MISSING),
+        ("book-author", "著者", f"[{or_missing(book['著者'])}]"),
+        ("book-price", "価格", f"[{format_price(book['価格'])}]"),
+        ("book-release-date", "発売日", f"[{or_missing(book['発売日'])}]"),
+        ("book-format", "判型", f"[{or_missing(book['判型'])}]"),
+        ("book-pages", "ページ数", f"[{format_pages(book['ページ数'])}]"),
+        ("book-isbn", "ISBN", f"[{or_missing(book['ISBN'])}]"),
+        ("book-url", "書籍URL", f"[{url}]({url})" if url else f"[{MISSING}]"),
     ]
     lines = [
         "---",
@@ -82,13 +82,14 @@ def render_detail(book: dict[str, str], page_no: int) -> str:
         ":class: book-image",
         ":::",
         "",
-        "::::{div} book-detail",
+        ":::{div} book-detail",
         "",
     ]
+    # Each value is a span/link with a class so it can be scraped without the <dt> label
     for cls, label, value in fields:
-        lines += [f":::{{div}} {cls}", f"{label}: {value}", ":::", ""]
+        lines += [label, f": {value}{{.{cls}}}", ""]
     lines += [
-        "::::",
+        ":::",
         "",
         f"[書籍一覧に戻る](../page{page_no}.md){{.back-to-list}}",
         "",

@@ -25,6 +25,7 @@ extensions = [
 myst_enable_extensions = [
     "colon_fence",
     "attrs_inline",
+    "deflist",
 ] 
 
 templates_path = ['_templates']
