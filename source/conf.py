@@ -2,7 +2,10 @@
 #
 # For the full list of built-in configuration values, see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
+import sys
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).parent / "_ext"))
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
@@ -15,7 +18,13 @@ author = 'takanory'
 
 extensions = [
     "myst_parser",
+    "sphinx_design",
 ]
+
+myst_enable_extensions = [
+    "colon_fence",
+    "attrs_inline",
+] 
 
 templates_path = ['_templates']
 exclude_patterns = []
