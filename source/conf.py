@@ -19,6 +19,7 @@ author = 'takanory'
 extensions = [
     "myst_parser",
     "sphinx_design",
+    "books_generator",
 ]
 
 myst_enable_extensions = [
@@ -36,6 +37,7 @@ language = 'ja'
 
 html_theme = "shibuya"
 html_static_path = ['_static']
+html_css_files = ['custom.css']
 
 html_theme_options = {
   "accent_color": "indigo",
