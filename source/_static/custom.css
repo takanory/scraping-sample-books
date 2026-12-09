@@ -5,3 +5,9 @@
   margin: 1rem auto 0;
   object-fit: contain;
 }
+
+img.book-image {
+  width: 300px;
+  max-width: 100%;
+  height: auto;
+}
